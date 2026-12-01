@@ -35,7 +35,6 @@ values ('Sara Lind',  '070-333 33 33');
 insert into owner (owner_name, owner_phone)
 values ('Stefan Bergli', '079-3333446');
 
-
 insert into pet(pet_name, species, owner_id )
 values ('Rex', 'Hund', 1);
 insert into pet(pet_name, species, owner_id )
@@ -60,8 +59,6 @@ values (3,'2026-02-28', 'Tandkontroll','350');
 insert into visit(owner_id, visit_date, diagnosis, fee)
 values (4,'2026-06-06', 'Alkoholförgiftning','1500');
 
-
-
 select count(*)
 from owner;
 select count(*)
@@ -79,7 +76,7 @@ alter table owner
 add unique (owner_phone);
 
 alter table visit
-add  constraint  CHK_fee check ( fee>=0 )
+add  constraint  CHK_fee check ( fee>=0 );
 
 -- 5.
 -- Felmeddelandet för check på avgiften blev det här:
@@ -91,5 +88,16 @@ add  constraint  CHK_fee check ( fee>=0 )
 -- (`vetclinic`.`visit`, CONSTRAINT `visit_ibfk_1` FOREIGN KEY (`owner_id`)
 -- REFERENCES `owner` (`owner_id`))
 
+-- 6.
+start transaction;
+
+insert into owner (owner_name,owner_phone)
+values ('Sven Svensson','070-1234567');
+
+update pet
+    set owner_id = 17
+where pet_id = 2;
+
+commit;
 
 
