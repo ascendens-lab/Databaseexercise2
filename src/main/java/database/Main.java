@@ -1,4 +1,4 @@
-package Database;
+package database;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -14,6 +14,8 @@ public class Main {
         String password = System.getenv("MySQL_PASSWORD");
         List<Pet> pets = new ArrayList<>();
 
+//        Uppgift 7: JDBC
+
        try( Connection conn = DriverManager.getConnection(url, username, password);){
 
            String sql = "select * from pet";
@@ -21,8 +23,6 @@ public class Main {
            try (PreparedStatement statement = conn.prepareStatement(sql);
                ResultSet result = statement.executeQuery()) {
 
-
-//           Convert each row into a java object
                while (result.next()){
            var pet1 = new Pet (
                    result.getInt("pet_id"),
@@ -33,7 +33,6 @@ public class Main {
                    pets.add(pet1);
                }
 
-
                }
            } catch (SQLException e) {
            e.printStackTrace();
@@ -41,7 +40,13 @@ public class Main {
        }
         pets.forEach(IO::println);
 
+
        }
        record Pet (int id, String name, String species, int owner_id){
     }
+
+
+
+
+
 }
