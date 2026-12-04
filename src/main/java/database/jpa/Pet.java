@@ -29,16 +29,4 @@ public class Pet {
         return owner_id;
     }
 
-    @Override
-    public String toString() {
-        return "Pet{" +
-                "pet_id=" + pet_id +
-                ", pet_name='" + pet_name + '\'' +
-                ", species='" + species + '\'' +
-                ", owner_id=" + owner_id +
-                '}';
-
-
-    }
-
 }

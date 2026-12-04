@@ -42,7 +42,7 @@ public class Main {
         IO.println("*****************************************************");
 
 //       Uppgift 8.
-       String petSearch = IO.readln("Kontrollera om det finns ett djur med ett visst namn \n" + "Ange namnet: ");
+       String petSearch = IO.readln("Kontrollera om det finns ett djur med ett visst namn. \n" + "Ange namnet: ");
         findPetsByName(petSearch);
 
 
@@ -66,7 +66,7 @@ public class Main {
 
            if(result.next()) {
                String species= result.getString("species");
-               IO.println(name + " är en " + species);
+               IO.println(name + " är en " + species.toLowerCase() + ".");
 
            } else {
                IO.print("Sökningen gav ingen träff.");
